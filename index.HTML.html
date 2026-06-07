@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Head Aimbot Generator</title>
+
+<style>
+body{
+    margin:0;
+    background:#0a0a0a;
+    color:white;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+.headshot{
+    position:absolute;
+    font-size:40px;
+    opacity:0.15;
+    animation:float 8s infinite linear;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-100px);}
+}
+
+.container{
+    margin-top:120px;
+}
+
+h1{
+    color:red;
+    text-shadow:0 0 15px red;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:red;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#result{
+    margin-top:25px;
+    font-size:22px;
+}
+
+.scan{
+    width:300px;
+    height:25px;
+    border:2px solid red;
+    margin:20px auto;
+}
+
+.bar{
+    width:0%;
+    height:100%;
+    background:red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="headshot" style="left:10%;">🎯</div>
+<div class="headshot" style="left:30%;">💀</div>
+<div class="headshot" style="left:50%;">🎯</div>
+<div class="headshot" style="left:70%;">💀</div>
+<div class="headshot" style="left:90%;">🎯</div>
+
+<div class="container">
+<h1>🎯 HEAD AIMBOT GENERATOR 🎯</h1>
+
+<div class="scan">
+<div class="bar" id="bar"></div>
+</div>
+
+<button onclick="generate()">Generate</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function generate(){
+
+let bar = document.getElementById("bar");
+let result = document.getElementById("result");
+
+bar.style.width = "0%";
+result.innerHTML = "Scanning...";
+
+let width = 0;
+
+let scan = setInterval(function(){
+
+width += 5;
+bar.style.width = width + "%";
+
+if(width >= 100){
+clearInterval(scan);
+
+let accuracy = Math.floor(Math.random()*10)+90;
+
+result.innerHTML =
+"✅  Aimbot Generated<br><br>" +
+"🎯 Accuracy: " + accuracy + "%<br>" +
+"💀 Headshot Rate: 99%<br>" +
+"🔥 Status: Ready";
+}
+
+},150);
+
+}
+</script>
+
+</body>
+</html>
